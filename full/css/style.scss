@@ -1,0 +1,152 @@
+@charset "UTF-8";
+
+html, body {
+	margin: 0;
+	padding: 0;
+}
+body {
+	font-family:"Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont,  メイリオ, Meiryo,  "ZenOldMincho-Regular",sans-serif;
+
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	* {
+		box-sizing: border-box;
+	}
+}
+
+ul {
+	margin: 0;
+	padding: 0;
+
+	list-style-type: none;
+}
+
+a {
+	font-weight: bold;
+
+	transition: color .5s;
+	&:link, &:visited {
+		text-decoration: none;
+
+		color: #808080;
+	}
+	&:hover, &:active {
+		color: #000;
+	}
+}
+
+#header {
+	display: flex;
+
+	width: 100%;
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 40px 40px 0 40px;
+	h1 {
+		margin: 0 40px 0 0;
+	}
+	ul {
+		& {
+			display: flex;
+			li {
+				margin: .5em 1em;
+			}
+		}
+		& + ul {
+			margin: 0 0 0 auto;
+		}
+	}
+}
+
+#content {
+	width: 100%;
+	max-width: 1920px;
+	margin: 0 auto;
+	padding: 80px;
+	.items {
+		display: flex;
+		align-items: flex-start;
+		flex-wrap: wrap;
+		.item {
+			width: 1 / 3 * 100%;
+			padding: 10px;
+			a {
+				display: block;
+				.photo {
+					position: relative;
+
+					display: block;
+					overflow: hidden;
+
+					padding-top: 100%;
+				}
+				h3 {
+					margin: .5em auto;
+				}
+				img {
+					position: absolute;
+					top: 0;
+					left: 50%;
+
+					height: 100%;
+					min-height: 100%;
+
+					transition: all 1s ease-in-out;
+					transform: translateX(-50%);
+					vertical-align: top;
+				}
+				&:hover {
+					img {
+						transform: translateX(-50%) scale(1.2);
+					}
+					ul {
+						li {
+							background-color: #000;
+						}
+					}
+				}
+			}
+		}
+		.tags {
+			display: flex;
+			.tag {
+				font-size: .875rem;
+
+				width: auto;
+				margin-right: 2px;
+				padding: 2px 12px;
+
+				transition: all .5s;
+				text-transform: capitalize;
+
+				color: #fff;
+				border-radius: 10px;
+				background-color: #808080;
+				&:last-child {
+					margin-right: 0;
+				}
+			}
+		}
+		.like {
+			text-align: right;
+		}
+	}
+}
+
+
+#footer {
+	width: 100%;
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 0 40px 40px 40px;
+	ul {
+		display: flex;
+		li {
+			 + li {
+				margin: 0 0 0 auto;
+			}
+		}
+	}
+}
+
+@import "modal.scss";

@@ -1,0 +1,135 @@
+
+html.modal-open, body.modal-open {
+	overflow: hidden;
+}
+
+#modal {
+	position: fixed;
+	z-index: 1;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+
+	display: none;
+	overflow: hidden;
+	overflow-y: auto;
+
+	width: 100%;
+	height: 100%;
+
+	background-color: rgba(0, 0, 0, 0.75);
+
+	-webkit-overflow-scrolling: touch;
+	&.open {
+		display: block;
+
+		animation: modal-open 0.5s;
+	}
+	&.close {
+		display: block;
+
+		animation: modal-close 0.5s forwards;
+	}
+	@at-root {
+		&-content {
+			position: relative;
+
+			display: table;
+
+			width: 100%;
+			height: 100%;
+		}
+		&-inner {
+			display: table-cell;
+
+			padding: 40px;
+
+			vertical-align: middle;
+		}
+		&-main {
+			position: relative;
+
+			max-width: 800px;
+			margin: 0 auto;
+			padding: 0;
+
+			border-radius: 4px;
+			background-color: #fff;
+		}
+		&-article {
+			padding: 0 20px 20px;
+		}
+		&-photo {
+			overflow: hidden;
+
+			border-radius: 4px 4px 0 0;
+			img {
+				width: 100%;
+			}
+		}
+		&-navi {
+		}
+		&-next {
+		}
+		&-prev {
+		}
+		&-close {
+			line-height: 40px;
+
+			position: absolute;
+			top: 8px;
+			right: -40px;
+
+			width: 40px;
+			height: 40px;
+
+			cursor: pointer;
+			text-align: center;
+
+			border-radius: 0 8px 8px 0;
+			background-color: #fff;
+			i {
+				font-size: 32px;
+			}
+			&:hover {
+				opacity: .5;
+			}
+		}
+	}
+}
+
+@keyframes modal-open {
+	0% {
+		display: none;
+
+		opacity: 0;
+	}
+	1% {
+		display: block;
+
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+
+@keyframes modal-close {
+	0% {
+		opacity: 1;
+	}
+	99% {
+		display: block;
+
+		opacity: 0;
+	}
+	100% {
+		z-index: -1;
+
+		display: none;
+
+		opacity: 0;
+	}
+}

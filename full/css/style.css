@@ -1,0 +1,557 @@
+@charset "UTF-8";
+html, body {
+  margin: 0;
+  padding: 0; 
+  /* 欧文フォントを先に指定し、欧文フォントにない書体には日本語フォントを使う */
+  font-family:  "ZenOldMincho-Regular", serif;
+  margin: 0;
+  background-color: #000000; /* 背景色を黒に */
+  color: #fff; /* 文字色を白に */}
+
+body {
+
+  -moz-osx-font-smoothing: grayscale; }
+  body * {
+    box-sizing: border-box; }
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none; }
+
+a {
+  font-weight: bold;
+  transition: color .5s; }
+  a:link, a:visited {
+    text-decoration: none;
+    color: #808080; }
+  a:hover, a:active {
+    color: #000; }
+
+    #header {
+      display: flex;
+      flex-wrap: wrap; /* 允许内容换行 */
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 40px 0 40px;
+      align-items: flex-start; /* 子项顶部对齐 */
+    }
+    
+    #header .title {
+      display: flex;
+      flex-direction: column; /* 垂直排列 h1 和 h3 */
+      margin-right: 40px; /* 和导航栏保持间距 */
+    }
+    
+    #header h1 {
+      margin: 0; /* 移除默认外边距 */
+      font-size: 5vw; /* 使用视口宽度来动态调整字体大小 */
+    }
+    
+    #header h3 {
+      margin: 30px 0 0; /* 在 h1 和 h3 之间增加间距 */
+      color: #ccc; /* 副标题的颜色 */
+      font-size: 2vw; /* 使用视口宽度来动态调整字体大小 */
+    }
+    
+    #header ul {
+      display: flex;
+      margin: 0; /* 移除默认外边距 */
+    }
+    #header ul li {
+      margin: .5em 1em;
+    }
+    
+    #header ul + ul {
+      margin: 0 0 0 auto;
+    }
+#content {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 80px; }
+  #content .items {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap; }
+    #content .items .item {
+      width: 25%;
+      padding: 20px; }
+      #content .items .item a {
+        display: block; }
+        #content .items .item a .photo {
+          position: relative;
+          display: block;
+          overflow: hidden;
+          padding-top: 35.37%; }
+        #content .items .item a img {
+          transition: transform 0.5s ease-in-out; /* 从 1s 减少 */
+          position: absolute;
+          top: 0;
+          left: 50%;
+          height: 100%;
+          min-height: 100%;
+
+          transform: translateX(-50%);
+          vertical-align: top; }
+        #content .items .item a:hover img {
+          transform: translateX(-50%) scale(1.2); }
+        #content .items .item a:hover ul li {
+          background-color: #000000; }
+
+
+
+#footer {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 40px 40px 40px; }
+  #footer ul {
+    display: flex; }
+    #footer ul li + li {
+      margin: 0 0 0 auto; }
+
+html.modal-open, body.modal-open {
+  overflow: hidden; }
+
+#modal {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+  overflow: hidden;
+  overflow-y: auto;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  -webkit-overflow-scrolling: touch; }
+  #modal.open {
+    display: block;
+    animation: modal-open 0.5s; }
+  #modal.close {
+    display: block;
+    animation: modal-close 0.5s forwards; }
+  #modal-content {
+    position: relative;
+    display: table;
+    width: 100%;
+    height: 100%; }
+
+  #modal-inner {
+    display: table-cell;
+    padding: 40px;
+    vertical-align: middle; }
+
+  #modal-main {
+    position: relative;
+    width: 90%; /* 设置宽度为屏幕宽度的 90% */
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0;
+    border-radius: 4px;
+    background-color: #000000; }
+
+  #modal-photo {
+    overflow: hidden;
+    border-radius: 4px 4px 0 0; }
+    
+    #modal-photo img {
+      width: 100%; }
+
+  #modal-close {
+    line-height: 40px;
+    position: absolute;
+    top: 8px;
+    right: -40px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 0 8px 8px 0;
+    background-color: #fff; }
+    #modal-close i {
+      font-size: 32px; }
+    #modal-close:hover {
+      opacity: .5; }
+      .modal-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.7);
+        border-radius: 50%;
+        text-align: center;
+        line-height: 40px;
+        cursor: pointer;
+        z-index: 10;
+      }
+      #modal-prev {
+        left: -50px;
+      }
+      #modal-next {
+        right: -50px;
+      }
+      .modal-btn i {
+        font-size: 24px;
+        color: #000;
+      }
+      .modal-btn:hover {
+        background-color: #fff;
+      }
+@keyframes modal-open {
+  0% {
+    display: none;
+    opacity: 0; }
+  1% {
+    display: block;
+    opacity: 0; }
+  100% {
+    opacity: 1; } }
+@keyframes modal-close {
+  0% {
+    opacity: 1; }
+  99% {
+    display: block;
+    opacity: 0; }
+  100% {
+    z-index: -1;
+    display: none;
+    opacity: 0; } }
+
+/*# sourceMappingURL=style.css.map */
+
+.flip-container {
+  perspective: 1200px; /* 创建3D空间效果 */
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.flip-container.flipping .flip-card {
+  transform: rotateY(-180deg); /* 翻页效果 */
+}
+
+.flip-card img {
+  backface-visibility: hidden; /* 防止背面可见 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+#content .items .item a img {
+  transition: transform 0.5s ease-in-out; /* 从 1s 减少 */
+}
+
+.custom-text-1{
+  position: absolute;
+  top: 40%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+}
+
+.text-left1 {
+  position: absolute;
+  left: 5%; /* 左端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  top: 60; /* 调整垂直位置 */
+  transform: translateY(-50%);
+  font-size: 0.7vw;
+}
+
+.text-right1 {
+  position: absolute;
+  right: 5%; /* 右端に配置 */
+  width: 30%; /* 文字の幅を指定 */
+  transform: translateY(-50%);
+  font-size: 0.7vw;
+}
+.custom-text-2{
+  z-index: 4; /* 确保文本在最上面 */
+  position: absolute;
+  top: 76%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+  color:white;
+}
+.text-left2 {
+  position: absolute;
+  left: 10%; /* 左端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-90%);
+  font-size: 0.7vw;
+}
+
+.text-right2 {
+  position: absolute;
+  right: 10%; /* 右端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-100%);
+  font-size: 0.7vw;
+}
+.custom-text-4{
+  position: absolute;
+  color: white;
+  padding: 10px;
+  top: 50%; /* 画面中间 */
+  left: 60%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size:  0.7vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-5 {
+  position: absolute;
+  top: 30%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+}
+
+.text-left5 {
+  position: absolute;
+  left: 10%; /* 左端に配置 */
+  top:30%;
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-50%);
+  font-size:  0.7vw;
+}
+
+.text-right5 {
+  position: absolute;
+  right: 8%; /* 右端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-50%);
+  font-size: 0.7vw;
+}
+
+.overlay-text6 {
+  position: absolute;
+
+  width: 100%; /* 親の幅全体を使用 */
+}
+
+.text-left6 {
+  position: absolute;
+  left: 8%; /* 左端に配置 */
+  top:75%;
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-50%);
+  font-size: 0.7vw;
+}
+
+
+.text-right6 {
+  position: absolute;
+  right: 8%; /* 右端に配置 */
+  top:75%;
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-100%);
+  font-size:  0.7vw;
+}
+
+.custom-text-7 {
+  position: absolute;
+  padding: 10px;
+  top: 39%; /* 画面中间 */
+  left: 10%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  width: 32%; /* 文字宽度占图片的 30% */
+  font-size:  0.7vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+
+}
+
+.custom-text-8 {
+  position: absolute;
+  padding: 10px;
+  color:#ffffff;
+  top: 45%; /* 画面中间 */
+  left: 10%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  width: 32%; /* 文字宽度占图片的 30% */
+  font-size:  0.7vw;/* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+
+.custom-text-9 {
+  position: absolute;
+  padding: 10px;
+  top: 45%; /* 画面中间 */
+  left: 20%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size: 0.7vw;/* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+
+.custom-text-10 {
+  position: absolute;
+  padding: 10px;
+  top: 54%; /* 画面中间 */
+  left: 60%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  color:#ffffff;
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size: 0.7vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-11 {
+  position: absolute;
+  padding: 10px;
+  top: 50%; /* 画面中间 */
+  left:20%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  width: 60%; /* 文字宽度占图片的 30% */
+  font-size: 0.7vw;/* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+
+.custom-text-12 {
+  position: absolute;
+  padding: 10px;
+  top: 50%; /* 画面中间 */
+  left: 45%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  color:#ffffff;
+  width: 50%; /* 文字宽度占图片的 30% */
+  font-size:  0.7vw;/* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-13 {
+  position: absolute;
+  padding: 10px;
+  top: 63%; /* 画面中间 */
+  left: 10%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  color:#ffffff;
+  width: 50%; /* 文字宽度占图片的 30% */
+  font-size: 0.7vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-14 {
+  position: absolute;
+  padding: 10px;
+  top: 47%; /* 画面中间 */
+  left: 8%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  color:#ffffff;
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size:  0.7vw;/* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-15 {
+  position: absolute;
+  padding: 10px;
+  top: 60%; /* 画面中间 */
+  left: 10%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size: 0.7vw;/* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-16 {
+  position: absolute;
+  color: #ffffff;
+  top: 50%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+}
+.text-left16 {
+  position: absolute;
+  left: 7%; /* 左端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-50%);
+  font-size: 0.7vw;
+}
+
+.text-right16 {
+  position: absolute;
+  right: 7%; /* 右端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-50%);
+  font-size: 0.7vw;
+}
+.custom-text-17 {
+  position: absolute;
+  top: 60%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+}
+
+.text-left17 {
+  position: absolute;
+  left: 5%; /* 左端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  font-size:  0.7vw;
+  transform: translateY(-180%);
+}
+
+
+.text-right17 {
+  position: absolute;
+  right: 5%; /* 右端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-50%);
+  font-size: 0.7vw;
+}
+.custom-text-18 {
+  position: absolute;
+  top: 50%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+}
+
+.text-left18 {
+  position: absolute;
+  color:#000000;
+  left: 7%; /* 左端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-300%);
+  font-size:  0.7vw;
+}
+
+.text-right18 {
+  position: absolute;
+  color:#ffffff;
+  right: 7%; /* 右端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(50%);
+  font-size: 0.7vw;
+}
+.custom-text-19 {
+  position: absolute;
+  padding: 10px;
+  top: 50%; /* 画面中间 */
+  left: 36%; /* 靠左一点 */
+  color:#ffffff;
+  transform: translateY(-50%); /* 垂直居中 */
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size:  0.7vw;/* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-20 {
+  position: absolute;
+  padding: 10px;
+  top: 45%; /* 画面中间 */
+  left: 60%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  color: rgb(0, 0, 0); /* 设置默认文字颜色为白色 */
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size:  0.7vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-21 {
+  position: absolute;
+  padding: 10px;
+  top: 50%; /* 画面中间 */
+  left: 60%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  color: rgb(0, 0, 0); /* 设置默认文字颜色为白色 */
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size:  0.7vw;/* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-22 {
+  position: absolute;
+  padding: 10px;
+  top: 50%; /* 垂直居中 */
+  left: 33%; /* 水平居中 */
+  color:black;
+  transform: translate(-50%, -50%); /* 同时垂直和水平居中 */
+  width: 50%; /* 文字宽度占图片的 50% */
+  font-size: 0.7vw; /* 文字大小动态调整 */
+}

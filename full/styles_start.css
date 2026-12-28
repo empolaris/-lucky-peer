@@ -1,0 +1,1424 @@
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family:  "ZenOldMincho-Regular", serif;
+}
+
+.page1 {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;          /* 超出部分裁掉，但不变形 */
+}
+
+/* 背景容器铺满整页 */
+.static-background {
+  position: relative; /* ★ 让里面的绝对定位以图片为基准 */
+  width: 100%;
+  height: 100%;
+  inset: 0;                  /* top:0; right:0; bottom:0; left:0; 的简写 */
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* 两张背景图的共同设置 */
+.bg-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* 居中 */
+  width: 100vw;                      /* 横向始终等于窗口宽度 */
+  height: auto;                      /* 等比例缩放 */
+  max-width: none;
+  transition: opacity 0.8s ease-in-out; /* ★ 渐变时间和曲线 */
+}
+
+/* 初始：1.1 可见，1.2 隐藏 */
+.bg-img-1 {
+  opacity: 1;
+}
+
+.bg-img-2 {
+  opacity: 0;
+}
+
+/* 按钮自己随便摆 */
+#jump {
+  position: absolute;
+
+  /* ★ 用百分比定位，固定在图片的相对位置 */
+  left: 35%;   /* 你要的横向位置 */
+  top: 40%;    /* 你要的纵向位置 */
+
+  /* 按钮大小也用百分比 */
+  width: 22%;   /* 图片宽度的 20% */
+  aspect-ratio: 1 / 1.1; /* 高度自动 = 宽度，保持 1:1 */
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+  z-index: 4;
+}
+
+/* ★ 核心：hover 按钮时切换两张图的透明度 */
+#jump:hover ~ .static-background .bg-img-1 {
+  opacity: 0;
+}
+
+#jump:hover ~ .static-background .bg-img-2 {
+  opacity: 1;
+}
+
+
+/* 共通文字样式 */
+.intro-text {
+  position: absolute;
+  left: 50%;               /* 居中 */
+  top: 15%;
+  transform: translate(-50%, 0);
+  width: 40%;
+  font-size: 0.9vw;
+  color: #ffffff;          /* 默认：黑夜 = 白字 */
+  z-index: 2;
+  transition: color 0.6s ease-in-out;
+  text-align: center;
+}
+
+/* 鼠标在 #jump 上时：白天 = 黑字 */
+#jump:hover ~ .intro-text {
+  color: #000000;
+}
+
+
+
+/* 让 page2 的内容容器支持绝对定位 */
+.page2-content {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 左侧两个按钮：上下摆放 */
+.page2-btn {
+  position: absolute;
+         /* 靠左 */
+  width: 3vw;
+  height: 3vw;
+  min-width: 130px;
+  min-height: 130px;
+  border-radius: 50%;
+  background: transparent;  /* 先给你看清楚位置 */
+  border: none;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* 上方按钮位置 */
+.page2-btn-top {
+  top: 15%;
+  left: 34%;  
+}
+
+/* 下方按钮位置 */
+.page2-btn-bottom {
+  top: 59%;
+  left: 50%;  
+}
+
+/* 鼠标移上去稍微亮一点（可选） */
+.page2-btn:hover {
+  background: transparent;
+}
+
+/* 右侧文字整体区域：只是作为“参考范围” */
+.page2-text-wrapper {
+  position: absolute;
+  right: 4%;
+  top: 0;
+  width: 22%;
+  font-size: 0.9vw;
+  color: #ffffff;
+}
+
+/* 每一段文字的通用动画设置 */
+/* 不再 absolute，不再 inset:0，让它们各自通过 margin/top 控制位置 */
+.page2-text {
+  opacity: 0;
+  transform: translateX(20%);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* 🔹 主文（那一大段）的位置：你可以自由调 margin-top */
+.page2-text-main {
+  opacity: 1;              /* 默认显示它 */
+  transform: translateX(0);
+  margin-top: 20vh;        /* 右边偏中间一点 */
+}
+
+/* 🔹 倉庫番 / ペール 的段落位置 */
+.page2-text-warehouse {
+  margin-top: -40vh;        /* 比主文稍微靠上，你可以自己改 */
+}
+
+/* 🔹 商人 / フェリクス 的段落位置 */
+.page2-text-merchant {
+  margin-top: 10vh;        /* 稍微靠下，你可以自己改 */
+}
+
+/* 🔸 上方按钮 hover：显示倉庫番的段落 */
+.page2-btn-top:hover ~ .page2-text-wrapper .page2-text-main {
+  opacity: 0;
+  transform: translateX(20%);
+}
+.page2-btn-top:hover ~ .page2-text-wrapper .page2-text-warehouse {
+  opacity: 1;
+  transform: translateX(0);   /* 从右边滑入到自己位置 */
+}
+.page2-btn-top:hover ~ .page2-text-wrapper .page2-text-merchant {
+  opacity: 0;
+  transform: translateX(20%);
+}
+
+/* 🔸 下方按钮 hover：显示商人 / フェリクス的段落 */
+.page2-btn-bottom:hover ~ .page2-text-wrapper .page2-text-main {
+  opacity: 0;
+  transform: translateX(20%);
+}
+.page2-btn-bottom:hover ~ .page2-text-wrapper .page2-text-merchant {
+  opacity: 1;
+  transform: translateX(0);
+}
+.page2-btn-bottom:hover ~ .page2-text-wrapper .page2-text-warehouse {
+  opacity: 0;
+  transform: translateX(20%);
+}
+
+.custom-text-3 {
+  z-index: 4; /* 确保文本在最上面 */
+  position: absolute;
+  top: 76%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+  color: rgb(0, 0, 0);
+}
+.text-left3 {
+  position: absolute;
+  color: black;
+  left: 5%; /* 左端に配置 */
+  width: 25%; /* 文字の幅を指定 */
+  transform: translateY(-350%);
+  font-size: 0.9vw;
+}
+
+.text-right3 {
+  position: absolute;
+  right: 5%; /* 右端に配置 */
+  width: 25%; /* 文字の幅を指定 */
+  transform: translateY(-150%);
+  font-size: 0.9vw;
+}
+.custom-text-4 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  padding: 10px;
+  top: 30%; /* 画面中间 */
+  right: 5%; /* 靠左一点 */
+  transform: translateY(-30%); /* 垂直居中 */
+  width: 32%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-5 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  padding: 10px;
+  top: 40%; /* 画面中间 */
+  left: 5%; /* 靠左一点 */
+  transform: translateY(-30%); /* 垂直居中 */
+  width: 32%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+/* 让背景图叠在一起 */
+.page5-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.page5-bg img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* 居中 */
+  width: 100vw;                      /* 横向始终等于窗口宽度 */
+  height: auto;                      /* 等比例缩放 */
+  max-width: none;
+  transition: none;
+}
+
+/* 初始：5.jpg 显示，5.1.jpg 隐藏 */
+.bg-a { opacity: 1; }
+.bg-b { opacity: 0; }
+
+/* 透明圆形按钮 */
+.page5-hover-btn {
+  position: absolute;
+  bottom: 30%;
+  right: 38%;
+  width: 8vw;   /* 按屏幕宽度的 6% */
+  height: 8vw;  /* 保持正方形 */
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+}
+
+/* 鼠标移动到圆按钮上时切换背景 */
+/* 只有鼠标在按钮上时才切图 */
+.page5-hover-btn:hover ~ .bg-a {
+  opacity: 0;
+}
+
+.page5-hover-btn:hover ~ .bg-b {
+  opacity: 1;
+}
+
+.custom-text-6 {
+  position: absolute;
+  color: rgb(255, 255, 255);
+  padding: 10px;
+  top: 40%; /* 画面中间 */
+  right: 4%; /* 靠左一点 */
+  transform: translateY(-40%); /* 垂直居中 */
+  width: 35%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+.custom-text-7 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  padding: 10px;
+  top: 40%; /* 画面中间 */
+  left: 5%; /* 靠左一点 */
+  transform: translateY(-50%); /* 垂直居中 */
+  width: 35%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+
+
+
+.custom-text-8 {
+  z-index: 4;              /* 文本在图上 */
+  position: absolute;
+  top: 76%;
+  width: 100%;
+  color: rgb(255, 255, 255);
+}
+
+.text-left8 {
+  position: absolute;
+  left: 7%;
+  width: 32%;
+  transform: translateY(-100%);
+  font-size: 0.9vw;
+}
+
+.text-right8 {
+  position: absolute;
+  right: 7%;
+  width: 32%;
+  transform: translateY(-330%);
+  font-size: 0.9vw;
+}
+
+/* 让 page8 的内容容器可以定位 */
+.page8-content {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 8.2 / 8.3 的公共设定：真正的“居中” */
+.page8-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);   /* ★ 中心对齐 */
+  width: 100vw;
+  height: auto;
+  max-width: none;
+  pointer-events: none;               /* 不挡鼠标 */
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+/* 初始位置（都藏起来，如果想一进页面就看到 8.2，可以暂时给 8.2 设 opacity:1） */
+.page8-img-2 {
+  transform: translate(-50%, 120%);   /* 在下面一点 */
+}
+.page8-img-3 {
+  transform: translate(-50%, -120%);  /* 在上面一点 */
+}
+
+/* 左右 hover 的判定区域 */
+.hover-split {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 5;
+  /* 调试时可以打开看看范围：
+  background: rgba(255,0,0,0.1);
+  */
+}
+.hover-left  { left: 0; }
+.hover-right { right: 0; }
+
+/* 默认：左边文字可见，右边文字隐藏 */
+.page8 .text-left8  { opacity: 0; }
+.page8 .text-right8 { opacity: 0; }
+
+.page8 .text-left8,
+.page8 .text-right8 {
+  transition: opacity 0.4s ease;
+}
+
+/* ----- 状态：鼠标在左半边 ----- */
+.page8.state-left .page8-img-2 {
+  opacity: 1;
+  transform: translate(-50%, -50%);   /* 从下面滑到正中 */
+}
+.page8.state-left .page8-img-3 {
+  opacity: 0;
+  transform: translate(-50%, -120%);
+}
+.page8.state-left .text-right8 { opacity: 1; }
+.page8.state-left .text-left8  { opacity: 0; }
+
+/* ----- 状态：鼠标在右半边 ----- */
+.page8.state-right .page8-img-3 {
+  opacity: 1;
+  transform: translate(-50%, -50%);   /* 从上面滑到正中 */
+}
+.page8.state-right .page8-img-2 {
+  opacity: 0;
+  transform: translate(-50%, 120%);
+}
+.page8.state-right .text-left8  { opacity: 1; }
+.page8.state-right .text-right8 { opacity: 0; }
+
+.custom-text-9 {
+  z-index: 4; /* 确保文本在最上面 */
+  position: absolute;
+  top: 76%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+  color: rgb(255, 255, 255);
+}
+.text-left9 {
+  position: absolute;
+  color: rgb(255, 255, 255);
+  left: 6%; /* 左端に配置 */
+  width: 32%; /* 文字の幅を指定 */
+  transform: translateY(-70%);
+  font-size: 0.9vw;
+}
+
+.text-right9 {
+  position: absolute;
+  color: rgb(255, 255, 255);
+  right: 5%;
+  width: 32%;
+  transform: translateY(-60%);
+  font-size: 0.9vw;
+}
+
+/* 让 page9 的内容容器用 9.1 作为初始背景 */
+.page9-content {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 文本：默认左文显示、右文隐藏 */
+.page9 .text-left9,
+.page9 .text-right9 {
+  transition: opacity 0.4s ease;
+}
+
+.page9 .text-left9 {
+  opacity: 1;
+}
+
+.page9 .text-right9 {
+  opacity: 0;
+}
+
+/* 右上角小圆按钮：黑色圆形，用来触发切换 */
+.page9-btn {
+  position: absolute;
+  top: 12%;
+  right: 20%;
+  width: 5vw;
+  height: 5vw;
+  min-width: 60px;
+  min-height: 60px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+.page9-overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;                  /* 默认隐藏 */
+  transition: opacity 0.6s ease;
+  z-index: 2;                  /* 在背景之上，在 9.3 之下 */
+}
+
+
+.page9-btn:hover {
+  opacity: 1;
+}
+
+/* 中间出现的 9.3.png 基本设定：一开始在下面、看不见 */
+.page9-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 120%);
+  width: 100vw;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  z-index: 3;                  /* 比 9.2 再高一层 */
+}
+
+/* ★ 核心：当鼠标在按钮上时的变化 */
+/* ★ 鼠标在按钮上时 */
+/* 9.2 半透明图层淡入叠在 9.1 上 */
+.page9-btn:hover ~ .page9-overlay {
+  opacity: 1;
+}
+/* 1) 9.3.png 从下方滑到正中并显示 */
+.page9-btn:hover ~ .page9-img {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* 2) 左文字淡出，右文字淡入 —— 用更具体的选择器保证覆盖 */
+.page9-btn:hover ~ .custom-text-9 .text-left9 {
+  opacity: 0;
+}
+
+.page9-btn:hover ~ .custom-text-9 .text-right9 {
+  opacity: 1;
+}
+
+.custom-text-10 {
+  position: absolute;
+  top: 20%; /* 保持你原来的纵向位置 */
+  right: 5%; /* 定位到容器宽度的 50% */
+  transform: translateY(-10%); /* 只在水平方向居中 */
+  padding: 10px;
+  color: #000000;
+  width: 30%;
+  font-size: 0.9vw;
+}
+
+/* 按钮位置（你可以调整） */
+.page11-btn {
+  position: absolute;
+  top: 10%;
+  left: 15%;
+  width: 6vw;
+  height: 3vw;
+  background: rgba(0,0,0,0.3); /* 调试用，可改透明 */
+  border: none;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* 两段文字共同样式 */
+.text-block {
+  position: absolute;
+  color: #ffffff;
+  padding: 10px;
+  top: 60%; /* 画面中间 */
+  left: 5%; /* 靠左一点 */
+  transform: translateY(-10%); /* 垂直居中 */
+  width: 60%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+/* 默认 A 显示，B 隐藏 */
+.text-a {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease;
+}
+
+.text-b {
+  opacity: 0;
+  transform: translateY(20px);  /* 初始在下方一点 */
+  transition: 
+    opacity 0.4s ease,
+    transform 0.4s ease;
+  pointer-events: none;
+}
+
+/* hover 按钮时：A 淡出，B 向上滑入 + 淡入 */
+.page11-btn:hover ~ .text-a {
+  opacity: 0;
+}
+
+.page11-btn:hover ~ .text-b {
+  opacity: 1;
+  transform: translateY(0);  /* 从下面滑上来 */
+  pointer-events: auto;
+}
+.custom-text-12 {
+  position: absolute;
+  top: 20%; /* 保持你原来的纵向位置 */
+  right: 5%; /* 定位到容器宽度的 50% */
+  transform: translateY(0%); /* 只在水平方向居中 */
+  padding: 10px;
+  color: #000000;
+  width: 30%;
+  font-size: 0.9vw;
+}
+.custom-text-13 {
+  position: absolute;
+  top: 20%; /* 保持你原来的纵向位置 */
+  right: 5%; /* 定位到容器宽度的 50% */
+  transform: translateY(0%); /* 只在水平方向居中 */
+  padding: 10px;
+  color: #000000;
+  width: 30%;
+  font-size: 0.9vw;
+}
+/* ★ 第 12 页左侧的大圆按钮 */
+.page12-trigger {
+  position: absolute;
+  left: 25%;          /* 大概在左边 1/4 附近，自由调 */
+  top: 45%;
+  transform: translateY(-50%);
+  width: 25vw;
+  height: 25vw;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0.7;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.custom-text-14 {
+  position: absolute;
+  color: #ffffff;
+  top: 50%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+}
+.text-left14 {
+  position: absolute;
+  left: 7%; /* 左端に配置 */
+  width: 28%; /* 文字の幅を指定 */
+  transform: translateY(20%);
+  font-size: 0.9vw;
+}
+
+.text-right14 {
+  position: absolute;
+  right: 3%; /* 右端に配置 */
+  width: 28%; /* 文字の幅を指定 */
+  transform: translateY(-270%);
+  font-size: 0.9vw;
+}
+/* 让 page14 的内容能作为绝对定位的参照 */
+.page14 .page__content {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 右下角长方形按钮（先可见） */
+.page14-butterfly-btn {
+  position: absolute;
+  right: 28%;
+  bottom: 10%;
+  width: 7vw;
+  height: 5vw;
+  min-width: 20px;
+  min-height: 20px;
+  background:transparent; /* 调好位置后可以改透明 */
+  border:transparent;
+  cursor: pointer;
+  z-index: 30;   /* 按钮在最上 */
+}
+
+/* 基本起点位置（第1帧用这个原点） */
+.butterfly-frame {
+  position: absolute;
+  right: 30%;   /* 起点靠右下 */
+  bottom: 18%;
+  width: 6vw;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  z-index: 25;
+  transition: opacity 0.1s linear;
+   /* 让蝴蝶发出金色光芒 */
+  filter: drop-shadow(0 0 0.6vw rgba(255, 215, 0, 0.9))
+          drop-shadow(0 0 1vw rgba(255, 223, 100, 0.7))
+          drop-shadow(0 0 1.5vw rgba(255, 200, 0, 0.4));
+
+}
+
+/* 第1帧：起飞位置（最靠右、最下面一点） */
+.frame1 {
+  transform: translate(0, 0);
+}
+
+/* 第2帧：往左上飞一点 */
+.frame2 {
+  transform: translate(-55%, -35%);
+}
+
+/* 第3帧：再往左上，飞得更高一点 */
+.frame3 {
+  transform: translate(-120%, -85%);
+}
+
+.frame4 {
+  transform: translate(-200%, -105%);
+}
+
+
+.frame5 {
+  transform: translate(-300%, -95%);
+}
+
+.frame6 {
+  transform: translate(-450%, -200%);
+}
+
+
+.custom-text-15 {
+  position: absolute;
+  color: #ffffff;
+  padding: 10px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 70%); /* 让框往左移宽度的 50% → 水平居中 */
+  width: 60%;
+  font-size: 0.9vw;
+}
+/* 让 page15 的内容成为绝对定位的参照物 */
+.page15 .page__content {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 这一页的文字，保持你原来的设置没问题 */
+.custom-text-15 {
+  position: absolute;
+  color: #ffffff;
+  padding: 10px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 70%);
+  width: 60%;
+  font-size: 0.9vw;
+  z-index: 2;   /* 让文字在心的下面 / 上面都可以按需要调 */
+}
+
+/* 所有心的基础样式（默认静止） */
+.heart {
+  position: absolute;
+  width: 5vw;                 /* 整体大小基准，可以改成 2.5vw/4vw */
+  opacity: 0.9;
+  z-index: 3;                 /* 保证在背景图上面，在文字上下都可以调 */
+  cursor: pointer;
+
+  /* 用 CSS 变量控制每颗心的大小和角度 */
+  transform-origin: center center;
+  transform: scale(var(--scale, 1)) rotate(var(--rot, 0deg));
+  filter: brightness(110%) drop-shadow(0 0 3px rgba(255, 215, 0, 0.5));
+
+  /* 默认不播放动画，hover/点击时再加 */
+  animation: none;
+}
+
+/* 每一颗心的位置 + 自己的 scale / rotate + 记录起始 top 值 */
+.heart1 {
+  top: 10%;
+  left: 3%;
+  --scale: 1.2;
+  --rot: 20deg;
+  --top-start: 10%;
+}
+
+.heart2 {
+  top: 6%;
+  left: 20%;
+  --scale: 1.4;
+  --rot: 8deg;
+  --top-start: 6%;
+}
+
+.heart3 {
+  top: 45%;
+  right: 4%;
+  --scale: 1.2;
+  --rot: 15deg;
+  --top-start: 45%;
+}
+
+.heart4 {
+  top: 35%;
+  left: 70%;
+  --scale: 1;
+  --rot: -12deg;
+  --top-start: 35%;
+}
+
+.heart5 {
+  top: 24%;
+  left: 36%;
+  --scale: 1;
+  --rot: 5deg;
+  --top-start: 24%;
+}
+
+.heart6 {
+  top: 55%;
+  left: 28%;
+  --scale: 1;
+  --rot: -18deg;
+  --top-start: 55%;
+}
+
+/* hover 时才开始“心跳＋发光” */
+.heart:hover {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+
+/* 在自己的 scale/rotate 基础上轻微放大缩小 */
+@keyframes pulse {
+  0% {
+    transform: scale(var(--scale, 1)) rotate(var(--rot, 0deg));
+    filter: brightness(110%) drop-shadow(0 0 3px rgba(255, 215, 0, 0.6));
+  }
+  50% {
+    transform: scale(calc(var(--scale, 1) * 1.18)) rotate(var(--rot, 0deg));
+    filter: brightness(160%) drop-shadow(0 0 10px rgba(255, 215, 0, 1));
+  }
+  100% {
+    transform: scale(var(--scale, 1)) rotate(var(--rot, 0deg));
+    filter: brightness(110%) drop-shadow(0 0 3px rgba(255, 215, 0, 0.6));
+  }
+}
+
+/* 1. 心形晃动动画（你从另一个 AI 拿到的那段） */
+@keyframes shake {
+  0%, 100% {
+    transform: scale(var(--scale, 1)) rotate(var(--rot, 0deg));
+  }
+  25% {
+    transform: scale(var(--scale, 1)) rotate(calc(var(--rot, 0deg) + 5deg)); /* 右晃 */
+  }
+  75% {
+    transform: scale(var(--scale, 1)) rotate(calc(var(--rot, 0deg) - 5deg)); /* 左晃 */
+  }
+}
+
+/* 2. 垂直下落 + 消失动画（✨重点补上的） */
+@keyframes fall-and-vanish {
+  /* 从自己的起始 top 开始，可以轻微向上抖一下 */
+  0% {
+    top: var(--top-start, 50%);
+    opacity: 1;
+  }
+  15% {
+    top: calc(var(--top-start, 50%) - 3%);
+    opacity: 1;
+  }
+  /* 往下掉出画面 */
+  100% {
+    top: 130%;   /* 掉到容器下面，看不到 */
+    opacity: 0;
+  }
+}
+
+/* 3. 点击时：先晃动，再下落消失 */
+.heart.is-clicked {
+  /* 顺序动画：
+     - 先 shake 0.3s
+     - 再执行 fall-and-vanish 2.5s，从 0.3s 之后开始 */
+  animation:
+    shake 0.25s ease-in-out 1,
+    fall-and-vanish 1.2s cubic-bezier(0.4, 0, 0.6, 1) 0.25s forwards;
+
+  /* 正在掉的时候不再响应点击 */
+  pointer-events: none;
+}
+
+.custom-text-16 {
+  position: absolute;
+  color: #ffffff;
+  padding: 10px;
+  top: 50%; /* 画面中间 */
+  left: 5%; /* 靠左一点 */
+  transform: translateY(-70%); /* 垂直居中 */
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+
+.custom-text-17 {
+  position: absolute;
+  color: #ffffff;
+  top: 50%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+}
+.text-left17 {
+  position: absolute;
+  left: 7%; /* 左端に配置 */
+  width: 28%; /* 文字の幅を指定 */
+  transform: translateY(20%);
+  font-size: 0.9vw;
+}
+
+.text-right17 {
+  position: absolute;
+  right: 7%; /* 右端に配置 */
+  width: 28%; /* 文字の幅を指定 */
+  transform: translateY(40%);
+  font-size: 0.9vw;
+}
+.custom-text-18 {
+  position: absolute;
+  padding: 10px;
+  top: 80%; /* 画面中间 */
+  left: 8%; /* 靠左一点 */
+  transform: translateY(-110%); /* 垂直居中 */
+  color: #ffffff;
+  width: 32%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+
+.custom-text-19 {
+  position: absolute;
+  padding: 10px;
+  top: 50%; /* 画面中间 */
+  right: 10%; /* 靠左一点 */
+  color: #ffffff;
+  transform: translateY(-130%); /* 垂直居中 */
+  width: 30%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+/* 每页文字布局：你原来的设置，保留 */
+.custom-text-20 {
+  position: absolute;
+  color: #ffffff;
+  top: 20%;
+  width: 100%;
+}
+.text-left20 {
+  position: absolute;
+  left: 7%;
+  top: 20%;
+  width: 28%;
+  color: #fff;
+  transform: translateY(20%);
+  font-size: 0.9vw;
+}
+.text-right20 {
+  position: absolute;
+  right: 1%;
+  width: 28%;
+  color: #fff;
+  transform: translateY(40%);
+  font-size: 0.9vw;
+}
+
+.custom-text-21 {
+  position: absolute;
+  padding: 10px;
+  top: 28%;
+  right: 7%;
+  transform: translateY(-50%);
+  color: #fff;
+  width: 30%;
+  font-size: 0.9vw;
+}
+.custom-text-22 {
+  position: absolute;
+  color: #fff;
+  padding: 10px;
+  top: 40%;
+  left: 4%;
+  transform: translateY(-40%);
+  width: 28%;
+  font-size: 0.9vw;
+}
+
+/* 横向滚动容器 */
+.page20 .horizontal-scroll {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+/* 每一屏占满一屏宽 */
+.page20 .section {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+
+
+/* 文字的淡入淡出：只控制透明度，不再改 position/inset */
+.page20 .overlay-text {
+  /* 不再写 position / inset，避免覆盖 custom-text-20/21/22 的定位 */
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  opacity: 0;             /* 初始为 0，由 JS 控制 */
+}
+
+
+
+.custom-text-23 {
+  position: absolute;
+  color: rgb(255, 255, 255);
+  padding: 10px;
+  top: 40%; /* 画面中间 */
+  left: 10%; /* 靠左一点 */
+  transform: translateY(-80%); /* 垂直居中 */
+  width: 32%; /* 文字宽度占图片的 30% */
+  font-size: 0.9vw; /* 文字大小动态调整，5vw 即字体大小为视口宽度的 5% */
+}
+
+  .custom-text-24 {
+    position: absolute;
+    color: #ffffff;
+    top: 50%; /* 全体が中央に */
+    width: 100%; /* 親の幅全体を使用 */
+  }
+  .text-left24 {
+    position: absolute;
+    left: 7%; /* 左端に配置 */
+    width: 28%; /* 文字の幅を指定 */
+    transform: translateY(-80%);
+    font-size: 0.9vw;
+  }
+  
+  .text-right24 {
+    position: absolute;
+    right: 7%; /* 右端に配置 */
+    width: 28%; /* 文字の幅を指定 */
+    transform: translateY(-30%);
+    font-size: 0.9vw;
+  }
+  .custom-text-25 {
+    position: absolute;
+    padding: 10px;
+    top: 50%;           /* 垂直大致中间 */
+    right: 5%;
+    width: 30%;
+    font-size: 0.9vw;
+    color: #ffffff;
+    z-index: 3;
+  
+    /* 初始：在右边外面 + 透明 */
+    opacity: 0;
+    transform: translate(20%, -50%);  /* X: 向右偏一点, Y: 垂直居中 */
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  /* ★ 当鼠标在按钮上时，让文字滑进来并显示 */
+  .page25-btn:hover ~ .custom-text-25 {
+    opacity: 1;
+    transform: translate(0, -50%);    /* 回到正常位置，只保留 Y 的 -50% */
+  }
+  .page25-btn {
+    position: absolute;
+    /* 中偏下的位置，你可以一点点微调 */
+    left: 50%;
+    top: 87%;
+    transform: translate(-50%, -50%);
+    width: 6vw;       /* 按照屏幕宽度缩放 */
+    height: 4vw;       /* 高度 */
+    min-width: 160px;  /* 为了不要太小，可以设下限 */
+    min-height: 50px;
+    border-radius: 50%;
+    background: transparent; /* 暂时黑色方便看位置 */
+    border: none;
+    cursor: pointer;
+    z-index: 5;
+  }
+  
+  .page25-btn:hover {
+    filter: brightness(1.2);
+  }
+.custom-text-26 {
+  z-index: 4; /* 确保文本在最上面 */
+  position: absolute;
+  top: 20%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+  color: rgb(0, 0, 0);
+}
+.text-left26 {
+  position: absolute;
+  color: black;
+  left: 5%; /* 左端に配置 */
+  width: 15%; /* 文字の幅を指定 */
+  top: 20%;   /* 上边距一致 */
+  font-size: 0.9vw;
+}
+
+.text-right26 {
+  position: absolute;
+  right: 56%; /* 右端に配置 */
+  width: 15%; /* 文字の幅を指定 */
+  top: 20%;   /* 上边距一致 */
+  font-size: 0.9vw;
+}
+.text-right226 {
+  position: absolute;
+  right: 32%; /* 右端に配置 */
+  width: 15%; /* 文字の幅を指定 */
+  top: 20%;   /* 上边距一致 */
+  font-size: 0.9vw;
+}
+
+
+
+
+.custom-text-27 {
+  z-index: 4; /* 确保文本在最上面 */
+  position: absolute;
+  top: 20%; /* 全体が中央に */
+  width: 100%; /* 親の幅全体を使用 */
+  color: rgb(0, 0, 0);
+}
+.text-27-left {
+  position: absolute;
+  color: black;
+  left: 20%; /* 左端に配置 */
+  width: 20%; /* 文字の幅を指定 */
+  top: 20%;   /* 上边距一致 */
+  font-size: 0.9vw;
+}
+.text-27-1 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  right: 9%; /* 右端に配置 */
+  width: 20%; /* 文字の幅を指定 */
+  top: 20%;   /* 上边距一致 */
+  font-size: 0.9vw;
+}.text-27-2 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  right: 9%; /* 右端に配置 */
+  width: 20%; /* 文字の幅を指定 */
+  top: calc(20% + 10%);
+  font-size: 0.9vw;
+}.text-27-3 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  right: 9%; /* 右端に配置 */
+  width: 20%; /* 文字の幅を指定 */
+  top: calc(23% + 10% * 2);
+  font-size: 0.9vw;
+}.text-27-4 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  right: 9%; /* 右端に配置 */
+  width: 20%; /* 文字の幅を指定 */
+  top: calc(24% + 10% * 3);
+  font-size: 0.9vw;
+}
+.text-27-5 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  right: 9%; /* 右端に配置 */
+  width: 20%; /* 文字の幅を指定 */
+  top: calc(28% + 10% * 4);
+  font-size: 0.9vw;
+}.text-27-6 {
+  position: absolute;
+  color: rgb(0, 0, 0);
+  right: 9%; /* 右端に配置 */
+  width: 20%; /* 文字の幅を指定 */
+  top: calc(29% + 10% * 5);
+  font-size: 0.9vw;
+}
+
+
+.custom-text-28 {
+  position: absolute;
+  padding: 10px;
+  top: 60%; /* 垂直居中 */
+  left: 25%; /* 水平居中 */
+  color: #000000;
+  transform: translate(-50%, -50%); /* 同时垂直和水平居中 */
+  width: 25%; /* 文字宽度占图片的 50% */
+  font-size: 0.8vw; /* 文字大小动态调整 */
+}
+.custom-text-29 {
+  position: absolute;
+  padding: 10px;
+  top: 30%; /* 垂直居中 */
+  left: 50%; /* 水平居中 */
+  color: #000000;
+  transform: translate(-50%, -50%); /* 同时垂直和水平居中 */
+  width: 40%; /* 文字宽度占图片的 50% */
+  font-size: 0.9vw; /* 文字大小动态调整 */
+}
+.custom-text-30 {
+  position: absolute;
+  padding: 10px;
+  top: 25%; /* 垂直居中 */
+  left: 50%; /* 水平居中 */
+  color: #000000;
+  transform: translate(-50%, -50%); /* 同时垂直和水平居中 */
+  width: 40%; /* 文字宽度占图片的 50% */
+  font-size: 0.9vw; /* 文字大小动态调整 */
+}
+
+.page {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #080808;
+  scroll-snap-align: start;
+}
+
+.page:nth-child(odd) {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.page {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+.static-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 100%auto;
+  background-position: center;
+  background-repeat: no-repeat; /* 防止图片重复 */
+  z-index: 1; /* 背景层 */
+}
+
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-size: 100%auto;
+  z-index: 2; /* Slideshow覆盖在背景层上 */
+  overflow: hidden;
+}
+
+.slideshow-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 100%auto;
+  background-repeat: no-repeat; /* 防止图片重复 */
+  background-position: center;
+  opacity: 0; /* 初始隐藏 */
+  transition: opacity 1s ease-in-out; /* 过渡效果 */
+}
+
+.slideshow-image.active {
+  opacity: 1; /* 图片渐显 */
+}
+.page__content {
+  width: 100%; /* 宽度始终为窗口宽度 */
+  position: relative; /* 相对定位 */
+  background-size: 100% auto; /* 图片宽度充满，高度保持比例 */
+  background-repeat: no-repeat; /* 防止图片重复 */
+  background-position: center; /* 图片居中显示 */
+  /* 使用 padding-top 实现宽高比例 */
+  padding-top: 56.25%; /* 16:9 比例，高度 = 宽度 * 9/16 */
+}
+
+
+
+/* 横スクロール用のページ */
+.page--horizontal {
+  overflow: hidden;
+}
+
+.horizontal-scroll {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-type: none;   /* ← 关掉 */
+  scroll-behavior: smooth;
+}
+
+.section {
+  flex: 0 0 100vw;
+  overflow: visible; /* 确保子元素不会被裁剪 */
+  position: relative; /* 确保子元素相对于 section 定位 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(0, 0, 0);
+  font-size: 2rem;
+  color: #ffffff;
+  scroll-snap-align: start;
+   /* border-right: 3px solid #000000; */
+  flex-direction: column;
+  position: relative;
+}
+
+.section:last-child {
+  border-right: none;
+}
+
+.section[data-snow-effect] {
+  position: relative; /* 确保雪花在该区块内定位 */
+  overflow: hidden; /* 确保雪花不会超出 section 范围 */
+  height: 100vh; /* 确保区块填满屏幕 */
+}
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: snowfall 10s linear infinite;
+  left: 0;
+  top: 0;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(var(--left-ini), -10vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--left-end), 110vh, 0);
+  }
+}
+
+/* 每 6 个雪花添加模糊效果 */
+.snowflake:nth-child(6n) {
+  filter: blur(1px);
+}
+
+#startSlideshow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10; /* 确保按钮位于图片之上 */
+  width: 100%;
+  height: 100%;
+  background: url('image/bt0.png') no-repeat center center; /* 使用图片作为背景 */
+  background-size:100%auto;  /* 确保图片按比例填充 */
+  border: none; /* 移除默认边框 */
+  padding: 0; /* 去除内边距 */
+  cursor: pointer;
+}
+
+#startSlideshow:hover {
+  filter: brightness(1.2); /* 增加亮度 */
+}
+
+
+
+/* 🟫 左侧触发用细黑条（热区） */
+.booknav-hotspot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 6mm;            /* 你说的差不多 6mm */
+  height: 100vh;
+  z-index: 9998;
+  background: transparent; /* 看不见，只负责监听鼠标 */
+}
+
+/* 🟫 书脊本体 */
+.booknav-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14mm;           /* 书脊宽度，可微调 */
+  height: 100vh;
+  background: rgba(12, 24, 32, 0.85); /* 深蓝偏黑，像旧书皮 */
+  border-right: 2px solid rgba(241, 215, 150, 0.6); /* 烫金边 */
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateX(-80%);  /* 默认藏在左边 */
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 9999;
+  pointer-events: none;  /* 默认不挡点击 */
+}
+
+/* 热区或书脊被激活时显示 */
+.booknav-container.visible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;  /* 显示时才能点里面的按钮 */
+}
+
+/* 书脊内部布局 */
+.booknav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 5vh;
+  gap: 1.8vh;
+}
+
+/* 每一条罗马数字章节 */
+.nav-item {
+  flex: 0 0 auto;
+  font-size: 1.3vh;           /* 跟窗口高度挂钩，保证 26 个塞得下 */
+  line-height: 1.1;
+  padding: 0.2vh 0;           /* 上下间距很窄 */
+  margin: 0;                  /* 移除多余 margin */
+  color: rgba(245, 235, 220, 0.85);
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+  font-family: "Times New Roman", "Georgia", serif;
+}
+
+/* hover 效果：烫金变亮一点 */
+.nav-item:hover {
+  color: rgba(255, 244, 210, 0.95);
+  transform: scale(1.12);
+}
+
+/* 当前页：更亮更大一点 */
+.nav-item.active {
+  color: rgba(255, 250, 220, 1);
+  font-size: 2.0vh;           /* 跟窗口高度挂钩，保证 26 个塞得下 */
+}

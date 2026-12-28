@@ -1,0 +1,103 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: rgb(15, 15, 15);
+    background-image: url(image/bk1.png);
+    background-size: 100% 100%; 
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    width: 100%;
+}
+
+.container {
+    text-align: center;
+    margin-top: -30px;
+}
+
+h1 {
+    font-size: 6vw; /* 将字体大小调整为 3% 的视口宽度 */
+    margin: 0 0 8px 0;
+    font-family: "ZenOldMincho-Regular", serif;
+    margin-top: 14vh; /* 设置标题距离顶部的间距，可以调整这个值 */
+    line-height: 1.5;
+}
+
+h2 {
+    font-size: 1vw;
+    margin: 0 0 15px 0;
+    font-family: "ZenOldMincho-Regular", serif;
+    font-weight: normal;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    
+}
+
+button {
+    padding: 8px 16px;
+    font-size: 1.5vw;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    color: white;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: transparent;
+}
+
+#button1, #button2 {
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: 30vw;
+    height: 50vh;
+}
+
+#button1 {
+    background-image: url('image/bt1.png');
+    transition: transform 0.7s ease;
+}
+
+#button1:hover {
+    background-image: url('image/bt12.png');
+    transform: scale(1.10); /* 鼠标悬停时放大图片 */
+}
+
+#button2 {
+    background-image: url('image/bt2.png');
+    transition: transform 0.7s ease;
+}
+
+#button2:hover {
+    background-image: url('image/bt22.png');
+    transform: scale(1.10); /* 鼠标悬停时放大图片 */
+}
+
+/* 媒体查询：当屏幕宽度小于 600px 时 */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 6vw;
+    }
+
+    h2 {
+        font-size: 2.5vw;
+    }
+
+    button {
+        font-size: 3vw;
+        padding: 6px 12px;
+    }
+}
